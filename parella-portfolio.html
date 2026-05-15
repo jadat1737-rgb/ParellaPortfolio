@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parella — Web3 Contributor & Founder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF2D78;
+    --pink-light: #FF6FA8;
+    --pink-pale: rgba(255,45,120,0.12);
+    --pink-glow: rgba(255,45,120,0.35);
+    --black: #050508;
+    --surface: #0C0C12;
+    --surface-2: #13131C;
+    --surface-3: #1A1A26;
+    --border: rgba(255,255,255,0.07);
+    --border-pink: rgba(255,45,120,0.25);
+    --text: #F0EEF8;
+    --text-muted: rgba(240,238,248,0.45);
+    --text-dim: rgba(240,238,248,0.25);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --nav-h: 70px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── CANVAS BG ─── */
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 2; }
+  section { position: relative; z-index: 2; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    transition: background 0.4s, border-color 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(5,5,8,0.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 40%, var(--pink-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 9px 22px;
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: box-shadow 0.25s, transform 0.2s;
+  }
+  .nav-cta:hover { box-shadow: 0 0 28px var(--pink-glow); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--nav-h);
+    overflow: hidden;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    padding: 80px 0;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px 6px 8px;
+    background: var(--pink-pale);
+    border: 1px solid var(--border-pink);
+    border-radius: 50px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--pink-light);
+    letter-spacing: 0.06em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--pink-glow); }
+    50% { box-shadow: 0 0 0 6px transparent; }
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 6.5vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.035em;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-name span {
+    background: linear-gradient(125deg, var(--pink) 0%, #FF8FB8 60%, #fff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .hero-tagline {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 14px;
+    letter-spacing: -0.01em;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-top: 20px;
+    max-width: 460px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    margin-top: 38px;
+    flex-wrap: wrap;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  .btn-primary {
+    padding: 14px 30px;
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: box-shadow 0.25s, transform 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { box-shadow: 0 0 40px var(--pink-glow), 0 0 80px rgba(255,45,120,0.15); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 14px 30px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--pink-light); background: var(--pink-pale); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 52px;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .stat-num span { color: var(--pink); }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.04em; margin-top: 2px; }
+
+  /* ─── HERO VISUAL ─── */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s 0.3s ease both;
+  }
+  .hero-orb {
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,45,120,0.55) 0%, rgba(255,45,120,0.1) 50%, transparent 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: floatOrb 6s ease-in-out infinite;
+  }
+  .hero-orb::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0%, var(--pink) 20%, transparent 40%, transparent 60%, var(--pink-light) 80%, transparent 100%);
+    animation: spin 8s linear infinite;
+    mask: radial-gradient(circle, transparent 48%, black 49%);
+    -webkit-mask: radial-gradient(circle, transparent 48%, black 49%);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes floatOrb { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+  .hero-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--surface-3), var(--surface-2));
+    border: 2px solid var(--border-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--pink-light);
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .hero-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,45,120,0.2), transparent 60%);
+  }
+  .floating-card {
+    position: absolute;
+    padding: 12px 18px;
+    background: rgba(13,13,18,0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .fc-1 { top: 20px; right: -10px; animation: floatCard1 5s ease-in-out infinite; }
+  .fc-2 { bottom: 40px; left: -20px; animation: floatCard2 6s ease-in-out infinite; }
+  @keyframes floatCard1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  @keyframes floatCard2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+  .fc-label { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.65rem; display: block; margin-bottom: 3px; }
+  .fc-val { color: var(--text); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+  .fc-dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 6px #22c55e; }
+
+  /* ─── SECTION STYLES ─── */
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-tag::before { content: '//'; opacity: 0.5; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.75;
+  }
+  .section-header { margin-bottom: 64px; }
+
+  /* ─── ABOUT ─── */
+  #about { padding: 120px 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-text p {
+    color: var(--text-muted);
+    line-height: 1.85;
+    margin-bottom: 20px;
+    font-size: 1.025rem;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .tag {
+    padding: 6px 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tag:hover { border-color: var(--border-pink); color: var(--pink-light); }
+  .about-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .about-card-main {
+    width: 100%;
+    max-width: 360px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card-main::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,45,120,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .about-role {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--pink);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .about-card-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .about-handle {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .about-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .about-metric {
+    background: var(--surface-3);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .about-metric-n {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .about-metric-n span { color: var(--pink); }
+  .about-metric-l { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* ─── SKILLS ─── */
+  #skills { padding: 120px 0; background: linear-gradient(180deg, transparent, rgba(255,45,120,0.03) 50%, transparent); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 60px;
+  }
+  .skill-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .skill-card:hover {
+    border-color: var(--border-pink);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(255,45,120,0.08), 0 0 0 1px var(--border-pink);
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,45,120,0.06) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .skill-card:hover::before { opacity: 1; }
+  .skill-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--pink-pale);
+    border: 1px solid var(--border-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+  }
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .skill-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--pink-light);
+    background: var(--pink-pale);
+    padding: 3px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { padding: 120px 0; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.35s, box-shadow 0.35s;
+    cursor: pointer;
+  }
+  .project-card:hover {
+    border-color: var(--border-pink);
+    transform: translateY(-6px);
+    box-shadow: 0 32px 80px rgba(255,45,120,0.1);
+  }
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+  }
+  .project-preview {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: var(--surface-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .project-card.featured .project-preview { height: 100%; min-height: 280px; }
+  .preview-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    opacity: 0.2;
+  }
+  .preview-gradient {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .preview-gradient { opacity: 0.7; }
+  .preview-label {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.05em;
+    text-align: center;
+    z-index: 1;
+  }
+  .project-body { padding: 28px; }
+  .project-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .project-type {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--pink);
+    text-transform: uppercase;
+  }
+  .project-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .project-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .stack-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 4px 12px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+  .project-links { display: flex; gap: 12px; }
+  .project-btn {
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-family: var(--font-body);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .project-btn.primary { background: var(--pink); color: #fff; border: none; }
+  .project-btn.primary:hover { box-shadow: 0 0 24px var(--pink-glow); transform: translateY(-1px); }
+  .project-btn.ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .project-btn.ghost:hover { border-color: var(--border-pink); color: var(--text); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { padding: 120px 0; background: linear-gradient(180deg, transparent, rgba(255,45,120,0.025) 50%, transparent); }
+  .timeline {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding-left: 36px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border-pink) 20%, var(--border-pink) 80%, transparent);
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 52px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -32px; top: 6px;
+    width: 10px; height: 10px;
+    background: var(--pink);
+    border-radius: 50%;
+    box-shadow: 0 0 14px var(--pink-glow);
+  }
+  .timeline-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--pink);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .timeline-role {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .timeline-org {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .timeline-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.75; }
+
+  /* ─── SERVICES ─── */
+  #services { padding: 120px 0; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:hover {
+    border-color: var(--border-pink);
+    box-shadow: 0 20px 60px rgba(255,45,120,0.08);
+    transform: translateY(-3px);
+  }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 20px;
+    letter-spacing: -0.04em;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: var(--border-pink); }
+  .service-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .service-desc { font-size: 0.92rem; color: var(--text-muted); line-height: 1.75; }
+  .service-list { list-style: none; margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .service-list li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .service-list li::before { content: '→'; color: var(--pink); font-size: 0.75rem; }
+
+  /* ─── TESTIMONIALS ─── */
+  #testimonials { padding: 120px 0; background: linear-gradient(180deg, transparent, rgba(255,45,120,0.03) 50%, transparent); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .testi-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+  }
+  .testi-card:hover { border-color: var(--border-pink); transform: translateY(-3px); }
+  .testi-quote {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 16px;
+    opacity: 0.6;
+  }
+  .testi-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), #FF8FB8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .testi-name { font-weight: 500; font-size: 0.9rem; }
+  .testi-role { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); }
+  .testi-stars { display: flex; gap: 3px; margin-bottom: 14px; color: var(--pink); font-size: 0.85rem; }
+
+  /* ─── SOCIALS ─── */
+  #connect { padding: 100px 0; }
+  .socials-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.25s;
+    letter-spacing: 0.01em;
+  }
+  .social-card:hover {
+    border-color: var(--border-pink);
+    color: var(--text);
+    background: var(--pink-pale);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,45,120,0.1);
+  }
+  .social-icon { font-size: 1.1rem; }
+
+  /* ─── CONTACT ─── */
+  #contact { padding: 120px 0; }
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-info p { color: var(--text-muted); line-height: 1.8; margin-bottom: 32px; }
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: var(--pink-pale);
+    border: 1px solid var(--border-pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-detail-text { font-size: 0.92rem; color: var(--text-muted); }
+  .contact-detail-text strong { color: var(--text); font-weight: 500; display: block; font-size: 0.82rem; margin-bottom: 2px; font-family: var(--font-mono); letter-spacing: 0.06em; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.08em; }
+  .form-input, .form-textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--border-pink);
+    box-shadow: 0 0 0 3px rgba(255,45,120,0.08);
+  }
+  .form-textarea { min-height: 130px; resize: vertical; }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dim); }
+
+  /* ─── CTA ─── */
+  #cta { padding: 140px 0; }
+  .cta-box {
+    background: linear-gradient(135deg, var(--surface-2) 0%, rgba(255,45,120,0.06) 100%);
+    border: 1px solid var(--border-pink);
+    border-radius: 28px;
+    padding: 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 300px;
+    background: radial-gradient(ellipse, rgba(255,45,120,0.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .cta-sub { font-size: 1.05rem; color: var(--text-muted); max-width: 480px; margin: 0 auto 40px; line-height: 1.75; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 36px 0;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-copy { font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.82rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--pink-light); }
+
+  /* ─── DIVIDER ─── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border) 30%, var(--border) 70%, transparent);
+    position: relative;
+    z-index: 2;
+    margin: 0 28px;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    inset: 0;
+    background: rgba(5,5,8,0.96);
+    backdrop-filter: blur(20px);
+    z-index: 99;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 40px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--pink-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 50px; }
+    .hero-visual { order: -1; }
+    .hero-orb { width: 280px; height: 280px; }
+    .hero-avatar { width: 150px; height: 150px; font-size: 3.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { order: -1; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: auto; display: block; }
+    .project-card.featured .project-preview { min-height: 200px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .cta-box { padding: 50px 28px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .cta-title { font-size: 2rem; }
+    .section-title { font-size: 2rem; }
+    .footer-inner { flex-direction: column; text-align: center; gap: 12px; }
+  }
+
+  /* ─── SCROLL ACCENT ─── */
+  .scroll-line {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--pink), var(--pink-light));
+    z-index: 200;
+    width: 0%;
+    transition: width 0.1s;
+    box-shadow: 0 0 8px var(--pink-glow);
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div class="scroll-line" id="scroll-line"></div>
+
+<!-- Particle canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Parella.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#cta" class="nav-cta">Hire Me</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#cta" class="btn-primary" style="font-size:1rem;padding:14px 36px;border-radius:50px;" onclick="closeMobile()">Hire Me</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Available for Web3 Collabs
+        </div>
+        <h1 class="hero-name">
+          <span>Parella</span>
+        </h1>
+        <p class="hero-tagline">Web3 Contributor · Talent Scout · Founder</p>
+        <p class="hero-desc">
+          Building the decentralised future — one protocol, one hire, one project at a time. I connect talent to opportunity and vision to execution in the Web3 space.
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">
+            View Projects
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#cta" class="btn-outline">
+            Hire Me
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">50<span>+</span></div>
+            <div class="stat-label">Web3 Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">200<span>+</span></div>
+            <div class="stat-label">Talents Placed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4<span>yrs</span></div>
+            <div class="stat-label">In Web3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-orb">
+          <div class="hero-avatar">P</div>
+          <div class="floating-card fc-1">
+            <span class="fc-label">STATUS</span>
+            <span class="fc-val"><span class="fc-dot"></span> Open to Work</span>
+          </div>
+          <div class="floating-card fc-2">
+            <span class="fc-label">NETWORK</span>
+            <span class="fc-val">@web3righteousness</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-tag">About Me</div>
+        <h2 class="section-title">The person behind the handle</h2>
+        <p>I'm <strong>Parella</strong> — a Web3 native who lives at the intersection of community, talent, and decentralised systems. Known online as <strong>@web3righteousness</strong>, I've spent years navigating protocols, DAOs, and ecosystems that are rewriting the rules of the internet.</p>
+        <p>I scout and connect the best talent in the space to high-impact Web3 projects — from early-stage startups to established protocols. I understand what builders need and what top contributors want.</p>
+        <p>As a <strong>Founder</strong>, I build with clarity and speed, bringing together the right people, the right timing, and the right vision. My edge is knowing the people, the projects, and the moment to move.</p>
+        <div class="about-tags">
+          <span class="tag">DeFi</span>
+          <span class="tag">DAOs</span>
+          <span class="tag">NFTs</span>
+          <span class="tag">Web3 Hiring</span>
+          <span class="tag">Protocol Research</span>
+          <span class="tag">Community Building</span>
+          <span class="tag">Ecosystem Growth</span>
+          <span class="tag">Founding</span>
+        </div>
+      </div>
+
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="about-role">WEB3 CONTRIBUTOR · FOUNDER</div>
+          <div class="about-card-name">Parella</div>
+          <div class="about-handle">@web3righteousness</div>
+          <div class="about-metrics">
+            <div class="about-metric">
+              <div class="about-metric-n">50<span>+</span></div>
+              <div class="about-metric-l">Projects</div>
+            </div>
+            <div class="about-metric">
+              <div class="about-metric-n">200<span>+</span></div>
+              <div class="about-metric-l">Talents Placed</div>
+            </div>
+            <div class="about-metric">
+              <div class="about-metric-n">4<span>yr</span></div>
+              <div class="about-metric-l">Web3 Experience</div>
+            </div>
+            <div class="about-metric">
+              <div class="about-metric-n">∞</div>
+              <div class="about-metric-l">Network</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;margin:0 auto 64px;max-width:600px;">
+      <div class="section-tag" style="justify-content:center;">Skills & Expertise</div>
+      <h2 class="section-title">What I bring to the table</h2>
+      <p class="section-sub" style="margin:0 auto;">Deep expertise forged at the frontier of Web3 — from protocol research to people operations.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">Web3 Research & Analysis</div>
+        <div class="skill-desc">Deep protocol research, tokenomics evaluation, ecosystem mapping, and on-chain analytics to identify opportunities before the market does.</div>
+        <div class="skill-tags"><span class="skill-tag">DeFi</span><span class="skill-tag">On-chain</span><span class="skill-tag">Tokenomics</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-name">Talent Scouting</div>
+        <div class="skill-desc">Identifying, vetting, and placing top Web3 talent — developers, researchers, community leads — for high-signal projects that need the best people.</div>
+        <div class="skill-tags"><span class="skill-tag">Recruiting</span><span class="skill-tag">Vetting</span><span class="skill-tag">Placement</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🏛️</div>
+        <div class="skill-name">DAO & Community Strategy</div>
+        <div class="skill-desc">Building engaged, mission-aligned communities around protocols. Governance design, contributor incentives, and culture that scales.</div>
+        <div class="skill-tags"><span class="skill-tag">DAOs</span><span class="skill-tag">Governance</span><span class="skill-tag">Discord</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Ecosystem Partnerships</div>
+        <div class="skill-desc">Connecting projects across chains and verticals. Strategic intro-making, BD conversations, and partnership frameworks that create real value.</div>
+        <div class="skill-tags"><span class="skill-tag">BD</span><span class="skill-tag">Partnerships</span><span class="skill-tag">Multi-chain</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-name">Founding & Product Strategy</div>
+        <div class="skill-desc">Taking ideas from zero to launch in Web3 — market positioning, team assembly, go-to-market, and early community activation.</div>
+        <div class="skill-tags"><span class="skill-tag">0→1</span><span class="skill-tag">GTM</span><span class="skill-tag">Product</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📡</div>
+        <div class="skill-name">Content & Growth</div>
+        <div class="skill-desc">Web3-native content strategy, X/Twitter presence building, thought leadership, and narrative crafting that drives protocol growth.</div>
+        <div class="skill-tags"><span class="skill-tag">X/Twitter</span><span class="skill-tag">Threads</span><span class="skill-tag">Narrative</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── PROJECTS ─── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Work</div>
+      <h2 class="section-title">Selected Projects</h2>
+      <p class="section-sub">A snapshot of the ecosystems I've contributed to and the projects I've shaped.</p>
+    </div>
+    <div class="projects-grid">
+      <!-- FEATURED -->
+      <div class="project-card featured reveal">
+        <div class="project-preview" style="min-height:280px;">
+          <div class="preview-bg">🌐</div>
+          <div class="preview-gradient" style="background:linear-gradient(135deg,rgba(255,45,120,0.3),rgba(255,45,120,0.05))"></div>
+          <div class="preview-label">PROJECT PLACEHOLDER<br><span style="font-size:0.75rem;opacity:0.6;font-family:var(--font-mono)">Add your screenshot</span></div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-type">Featured</span>
+          </div>
+          <div class="project-name">Protocol XYZ — Talent Initiative</div>
+          <div class="project-desc">Led the talent acquisition strategy for a top-10 DeFi protocol, sourcing and placing 30+ engineers, researchers, and community leads. Grew the core team from 12 to 45 in under 6 months.</div>
+          <div class="project-stack">
+            <span class="stack-tag">Ethereum</span>
+            <span class="stack-tag">DeFi</span>
+            <span class="stack-tag">Talent Ops</span>
+            <span class="stack-tag">Community</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-btn primary">Live Demo ↗</a>
+            <a href="#" class="project-btn ghost">View Case Study</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <div class="preview-bg">⚡</div>
+          <div class="preview-gradient" style="background:linear-gradient(135deg,rgba(100,45,255,0.25),rgba(255,45,120,0.08))"></div>
+          <div class="preview-label">Your Project</div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-type">DAO Contribution</span>
+          </div>
+          <div class="project-name">Project Name — Placeholder</div>
+          <div class="project-desc">Short description of your project, contribution, or initiative. What impact did it make? What was your role? Edit this to match your real work.</div>
+          <div class="project-stack">
+            <span class="stack-tag">Solana</span>
+            <span class="stack-tag">DAO</span>
+            <span class="stack-tag">Governance</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-btn primary">View →</a>
+            <a href="#" class="project-btn ghost">GitHub</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card reveal">
+        <div class="project-preview">
+          <div class="preview-bg">🏛️</div>
+          <div class="preview-gradient" style="background:linear-gradient(135deg,rgba(255,120,45,0.2),rgba(255,45,120,0.08))"></div>
+          <div class="preview-label">Your Project</div>
+        </div>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-type">Founding</span>
+          </div>
+          <div class="project-name">Venture Name — Placeholder</div>
+          <div class="project-desc">Describe your founded project or startup here. What problem does it solve? What's your vision? Replace this placeholder with your actual venture story.</div>
+          <div class="project-stack">
+            <span class="stack-tag">Base</span>
+            <span class="stack-tag">NFTs</span>
+            <span class="stack-tag">Community</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-btn primary">View →</a>
+            <a href="#" class="project-btn ghost">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── EXPERIENCE ─── -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;margin:0 auto 64px;max-width:600px;">
+      <div class="section-tag" style="justify-content:center;">Journey</div>
+      <h2 class="section-title">Experience Timeline</h2>
+      <p class="section-sub" style="margin:0 auto;">How I got here — the protocols, communities, and ventures that shaped my edge.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2024 — Present</div>
+        <div class="timeline-role">Founder & Web3 Operator</div>
+        <div class="timeline-org">Independent / Your Venture Name</div>
+        <div class="timeline-desc">Building [Your Venture] from the ground up. Assembling teams, defining product direction, and establishing the project's presence across Web3 ecosystems. Replace this with your actual founding story.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2023 — 2024</div>
+        <div class="timeline-role">Head of Talent / Talent Scout</div>
+        <div class="timeline-org">Protocol or DAO Name — Placeholder</div>
+        <div class="timeline-desc">Spearheaded talent operations for a high-growth DeFi protocol. Sourced 50+ contributors across engineering, growth, and research. Designed the onboarding framework adopted across the DAO. Edit to match your real experience.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2022 — 2023</div>
+        <div class="timeline-role">Web3 Community Lead</div>
+        <div class="timeline-org">Project Name — Placeholder</div>
+        <div class="timeline-desc">Grew and managed a 10,000+ member Discord community. Designed governance participation frameworks, ran AMAs, and built contributor pipelines that kept the ecosystem vibrant. Replace with your actual role.</div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-date">2021 — 2022</div>
+        <div class="timeline-role">Web3 Contributor & Researcher</div>
+        <div class="timeline-org">Various Protocols — Placeholder</div>
+        <div class="timeline-desc">Entered the Web3 space as an independent contributor — writing research, participating in DAOs, and building the network that would define the next chapter. Your story starts here.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Services</div>
+      <h2 class="section-title">What I offer</h2>
+      <p class="section-sub">Specialised Web3 services for teams that are serious about building and growing.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-title">Web3 Talent Scouting</div>
+        <div class="service-desc">End-to-end recruitment for Web3 projects — from mapping the talent landscape to placing your next key hire.</div>
+        <ul class="service-list">
+          <li>Role definition & candidate sourcing</li>
+          <li>Deep Web3-native vetting</li>
+          <li>Placement & onboarding support</li>
+          <li>Network-based referrals</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-title">Ecosystem Contribution</div>
+        <div class="service-desc">Embedded contributor for Web3 protocols — research, governance participation, community activation, and ecosystem growth.</div>
+        <ul class="service-list">
+          <li>Protocol research & reports</li>
+          <li>DAO governance advisory</li>
+          <li>Community activation campaigns</li>
+          <li>Ecosystem mapping</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-title">Web3 Advisory</div>
+        <div class="service-desc">Strategic advisory for founders and teams navigating the Web3 landscape — from go-to-market to partnerships and positioning.</div>
+        <ul class="service-list">
+          <li>GTM & launch strategy</li>
+          <li>Partnership introductions</li>
+          <li>Narrative & positioning</li>
+          <li>Investor intro facilitation</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-title">Community Architecture</div>
+        <div class="service-desc">Design and build thriving Web3 communities from scratch — governance, culture, contributor programs, and growth systems.</div>
+        <ul class="service-list">
+          <li>Discord architecture & setup</li>
+          <li>Contributor incentive design</li>
+          <li>Content & engagement strategy</li>
+          <li>Ambassador program creation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;margin:0 auto 64px;max-width:600px;">
+      <div class="section-tag" style="justify-content:center;">Social Proof</div>
+      <h2 class="section-title">What people say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Parella helped us hire our entire founding team. The quality of candidates and the speed of placement was unlike anything we'd experienced in Web3. Truly rare operator.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Alex — Placeholder</div>
+            <div class="testi-role">Co-Founder, Protocol XYZ</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">Working with Parella transformed our community. The strategy, the energy, the results — everything was top tier. This is someone who truly gets Web3.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Maya — Placeholder</div>
+            <div class="testi-role">Head of Community, DAO Name</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <div class="testi-text">If you need someone who can move in Web3 with precision and speed — and bring the right people to the table — Parella is the person you want on your side.</div>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">Jordan — Placeholder</div>
+            <div class="testi-role">Founder, Venture Name</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── SOCIAL LINKS ─── -->
+<section id="connect">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;margin:0 auto 48px;max-width:600px;">
+      <div class="section-tag" style="justify-content:center;">Find Me Online</div>
+      <h2 class="section-title">Connect with me</h2>
+    </div>
+    <div class="socials-grid reveal" style="justify-content:center;">
+      <a href="https://twitter.com/web3righteousness" target="_blank" class="social-card">
+        <span class="social-icon">𝕏</span> @web3righteousness
+      </a>
+      <a href="#" class="social-card">
+        <span class="social-icon">💼</span> LinkedIn — Placeholder
+      </a>
+      <a href="#" class="social-card">
+        <span class="social-icon">💬</span> Telegram — Placeholder
+      </a>
+      <a href="#" class="social-card">
+        <span class="social-icon">🔗</span> Farcaster — Placeholder
+      </a>
+      <a href="#" class="social-card">
+        <span class="social-icon">🐙</span> GitHub — Placeholder
+      </a>
+      <a href="#" class="social-card">
+        <span class="social-icon">📖</span> Mirror.xyz — Placeholder
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Let's build something real</h2>
+        <p>Whether you need a top Web3 talent scout, a strategic contributor to your protocol, or a collaborator who can move fast — reach out. I reply to every serious message.</p>
+        <div class="contact-detail">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail-text">
+            <strong>EMAIL</strong>
+            hello@parella.xyz — Placeholder
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">𝕏</div>
+          <div class="contact-detail-text">
+            <strong>TWITTER / X</strong>
+            @web3righteousness
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">💬</div>
+          <div class="contact-detail-text">
+            <strong>TELEGRAM</strong>
+            @yourusername — Placeholder
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal">
+        <div class="form-group">
+          <label class="form-label">YOUR NAME</label>
+          <input type="text" class="form-input" placeholder="Satoshi Nakamoto">
+        </div>
+        <div class="form-group">
+          <label class="form-label">EMAIL OR HANDLE</label>
+          <input type="text" class="form-input" placeholder="you@protocol.xyz">
+        </div>
+        <div class="form-group">
+          <label class="form-label">SUBJECT</label>
+          <input type="text" class="form-input" placeholder="Talent Scouting / Collab / Advisory">
+        </div>
+        <div class="form-group">
+          <label class="form-label">YOUR MESSAGE</label>
+          <textarea class="form-textarea" placeholder="Tell me about your project and what you need..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;padding:16px;">
+          Send Message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-tag">// OPEN TO OPPORTUNITIES</div>
+      <h2 class="cta-title">Ready to build together?</h2>
+      <p class="cta-sub">I work with Web3 protocols, DAOs, and founders who move with intention. If that's you — let's talk.</p>
+      <div class="cta-btns">
+        <a href="#contact" class="btn-primary" style="font-size:1rem;padding:16px 36px;">
+          Start a Conversation
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://twitter.com/web3righteousness" target="_blank" class="btn-outline" style="font-size:1rem;padding:16px 36px;">
+          DM on X
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">© 2025 Parella · @web3righteousness · Built in Web3</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── PARTICLE CANVAS ───
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.4 + 0.3;
+    this.vx = (Math.random() - 0.5) * 0.25;
+    this.vy = (Math.random() - 0.5) * 0.25;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.pink = Math.random() > 0.65;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.pink
+      ? `rgba(255,45,120,${this.alpha})`
+      : `rgba(240,238,248,${this.alpha * 0.4})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 130; i++) particles.push(new Particle());
+
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 110) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        const alpha = (1 - dist / 110) * 0.12;
+        ctx.strokeStyle = `rgba(255,45,120,${alpha})`;
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ─── SCROLL PROGRESS ───
+const scrollLine = document.getElementById('scroll-line');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  scrollLine.style.width = pct + '%';
+});
+
+// ─── STICKY NAV ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ─── REVEAL ON SCROLL ───
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), (i % 4) * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// ─── HAMBURGER / MOBILE MENU ───
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+let menuOpen = false;
+hamburger.addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open', menuOpen);
+  const spans = hamburger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'translateY(7px) rotate(45deg)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+  } else {
+    spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+  }
+});
+function closeMobile() {
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  const spans = hamburger.querySelectorAll('span');
+  spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+}
+
+// ─── SMOOTH NAV ACTIVE STATES ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ─── CARD HOVER GLOW ───
+document.querySelectorAll('.skill-card, .project-card, .service-card, .testi-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+  });
+});
+</script>
+</body>
+</html>
